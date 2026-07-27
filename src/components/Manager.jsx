@@ -13,7 +13,7 @@ const Manager = () => {
   // Fetch all passwords from MongoDB
   const getPasswords = async () => {
     try {
-      const res = await fetch('https://tender-light-production-ef0f.up.railway.app')
+      const res = await fetch('http://localhost:3000')
       const data = await res.json()
       setpasswordArray(data)
     } catch (error) {
@@ -52,7 +52,7 @@ const Manager = () => {
   const savePassword = async () => {
     if (form.site.length > 3 && form.username.length > 3 && form.password.length > 3) {
       try {
-        const res = await fetch('https://tender-light-production-ef0f.up.railway.app', {
+        const res = await fetch('http://localhost:3000', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(form)
@@ -76,7 +76,7 @@ const Manager = () => {
     let c = confirm('Do you really want to delete this password?')
     if (c) {
       try {
-        const res = await fetch('https://tender-light-production-ef0f.up.railway.app', {
+        const res = await fetch('http://localhost:3000', {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id })
